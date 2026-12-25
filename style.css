@@ -2088,3 +2088,12 @@ body.is-ready .hero-ticker {
     gap: 22px;
   }
 }
+
+#id-achievement-kamu .class-tombol-back {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 1.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
