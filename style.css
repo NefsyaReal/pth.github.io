@@ -2089,11 +2089,10 @@ body.is-ready .hero-ticker {
   }
 }
 
-#id-achievement-kamu .class-tombol-back {
-  display: block;
-  width: fit-content;
-  margin: 0 auto 1.5rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+#view-achievement .btn-back {
+  position: absolute;
+  top: max(1.25rem, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
 }
