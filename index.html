@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MFAM — Muhammad Fathi Adhya Massaid</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Lapisan tirai untuk transisi balik ke Home lewat menu -->
+  <div class="curtain" aria-hidden="true"></div>
+
+  <!-- Header atas minimalis -->
+  <header class="site-header">
+    <button class="brand" type="button" data-target="0" aria-label="Back to Home">
+      Essential
+    </button>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+      <span data-i18n="nav.menu">Menu</span>
+    </button>
+  </header>
+
+  <!-- Menu layar penuh (2 kolom editorial) -->
+  <nav class="menu-overlay" aria-label="Main navigation" aria-hidden="true">
+    <button class="menu-close" type="button" aria-label="Close navigation">
+      <span data-i18n="nav.close">Close</span>
+    </button>
+
+    <div class="menu-grid">
+      <ul class="menu-list">
+        <li>
+          <a href="#hero" data-nav="home">
+            <span class="menu-num">01</span>
+            <span data-i18n="nav.home">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#activity" data-view="activity">
+            <span class="menu-num">02</span>
+            <span data-i18n="nav.activity">Activity</span>
+          </a>
+        </li>
+        <li>
+          <a href="#3am" data-view="3am">
+            <span class="menu-num">03</span>
+            <span>3AM</span>
+          </a>
+        </li>
+        <li>
+          <a href="#resume" data-view="resume">
+            <span class="menu-num">04</span>
+            <span data-i18n="nav.resume">Resume</span>
+          </a>
+        </li>
+        <li>
+          <a href="#now" data-view="now">
+            <span class="menu-num">05</span>
+            <span data-i18n="nav.now">Now</span>
+          </a>
+        </li>
+      </ul>
+
+      <aside class="menu-aside" aria-label="Site details and language">
+        <div class="menu-meta-block">
+          <span class="menu-meta-label" data-i18n="menu.timeLabel">Local Time</span>
+          <p class="menu-clock" id="live-clock">--:--:-- WIB</p>
+          <p class="menu-date" id="live-date">&mdash;</p>
+        </div>
+
+        <div class="menu-meta-block">
+          <span class="menu-meta-label" data-i18n="menu.locationLabel">Location</span>
+          <p class="menu-meta-value" data-i18n="menu.locationValue">South Tangerang, ID</p>
+        </div>
+
+        <div class="menu-meta-block">
+          <span class="menu-meta-label" data-i18n="menu.langLabel">Language</span>
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <button class="lang-btn is-active" type="button" data-lang="en">EN</button>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <button class="lang-btn" type="button" data-lang="id">ID</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </nav>
+
+  <!-- Indikator progres 2 layar di sisi kanan -->
+  <aside class="scroll-indicator" aria-label="Page indicator">
+    <button class="indicator-dot is-active" type="button" data-target="0" aria-label="Go to top">01</button>
+    <div class="indicator-rail" aria-hidden="true">
+      <div class="indicator-fill"></div>
+    </div>
+    <button class="indicator-dot" type="button" data-target="1" aria-label="Go to selection">02</button>
+  </aside>
+
+  <!-- Jalur scroll tak terlihat untuk mengontrol progres animasi 0% -> 100% -->
+  <div class="scroll-track" aria-hidden="true"></div>
+
+  <!-- Panggung tetap (fixed): kedua layar menumpuk di satu koordinat -->
+  <main class="stage">
+
+    <!-- LAYAR 1: Hero (Centered Half) -->
+    <section id="hero" class="layer layer-hero centered-half">
+      <div class="hero-media">
+        <!-- Ganti hero.jpg dengan nama persis foto utama di folder image/ -->
+        <img src="image/Heading.JPG" alt="MFAM hero visual">
+      </div>
+      <div class="hero-veil" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <h1>MFAM</h1>
+        <p class="hero-subtitle">Muhammad Fathi Adhya Massaid</p>
+      </div><!-- penutup .hero-content -->
+
+      <!-- Papan berjalan tipis: quotes sastrawan & pemain catur -->
+      <div class="hero-ticker" aria-label="Quotes marquee">
+        <div class="ticker-track">
+          <!-- Set 1 -->
+          <div class="ticker-group">
+            <span>&ldquo;I write to find out what I think.&rdquo; &mdash; Joan Didion</span>
+            <i class="ticker-sep">&bull;</i>
+            <span>&ldquo;You have to have the fighting spirit.&rdquo; &mdash; Bobby Fischer</span>
+            <i class="ticker-sep">&bull;</i>
+            <span>&ldquo;A book must be the axe for the frozen sea within us.&rdquo; &mdash; Franz Kafka</span>
+            <i class="ticker-sep">&bull;</i>
+            <span>&ldquo;Life is a kind of chess, with struggle, competition, good and ill events.&rdquo; &mdash; Benjamin Franklin</span>
+            <i class="ticker-sep">&bull;</i>
+            <span>&ldquo;We are all in the gutter, but some of us are looking at the stars.&rdquo; &mdash; Oscar Wilde</span>
+            <i class="ticker-sep">&bull;</i>
+            <span>&ldquo;Chess is the art of analysis.&rdquo; &mdash; Mikhail Botvinnik</span>
+            <i class="ticker-sep">&bull;</i>
+            <span>&ldquo;I have always imagined that Paradise will be a kind of library.&rdquo; &mdash; Jorge Luis Borges</span>
+            <i class="ticker-sep">&bull;</i>
+            <span>&ldquo;The beauty of a move lies not in its appearance but in the thought behind it.&rdquo; &mdash; Aaron Nimzowitsch</span>
+            <i class="ticker-sep">&bull;</i>
+          </div>
+
+          <!-- Set 2 (duplikat persis biar putarannya nyambung terus tanpa putus) -->
+          <div class="ticker-group" aria-hidden="true">
+            <span>&ldquo;I write to find out what I think.&rdquo; &mdash; Joan Didion</span>
+            <i class="ticker-sep">&bull;</i>
+            <span>&ldquo;You have to have the fighting spirit.&rdquo; &mdash; Bobby Fischer</span>
+            <i class="ticker-sep">&bull;</i>
+            <span>&ldquo;A book must be the axe for the frozen sea within us.&rdquo; &mdash; Franz Kafka</span>
+            <i class="ticker-sep">&bull;</i>
+            <span>&ldquo;Life is a kind of chess, with struggle, competition, good and ill events.&rdquo; &mdash; Benjamin Franklin</span>
+            <i class="ticker-sep">&bull;</i>
+            <span>&ldquo;We are all in the gutter, but some of us are looking at the stars.&rdquo; &mdash; Oscar Wilde</span>
+            <i class="ticker-sep">&bull;</i>
+            <span>&ldquo;Chess is the art of analysis.&rdquo; &mdash; Mikhail Botvinnik</span>
+            <i class="ticker-sep">&bull;</i>
+            <span>&ldquo;I have always imagined that Paradise will be a kind of library.&rdquo; &mdash; Jorge Luis Borges</span>
+            <i class="ticker-sep">&bull;</i>
+            <span>&ldquo;The beauty of a move lies not in its appearance but in the thought behind it.&rdquo; &mdash; Aaron Nimzowitsch</span>
+            <i class="ticker-sep">&bull;</i>
+          </div>
+        </div>
+      </div>
+
+      <button class="scroll-cue" type="button" data-target="1">
+
+      <button class="scroll-cue" type="button" data-target="1">
+        <span data-i18n="hero.scroll">Scroll</span>
+      </button>
+    </section>
+
+    <!-- LAYAR 2: Pilihan 3 tombol + background image -->
+    <section id="explore" class="layer layer-explore" aria-label="Sections">
+      <div class="explore-media" aria-hidden="true">
+        <!-- Ganti explore-bg.jpg dengan nama persis file fotomu di folder image/ -->
+        <img src="image/Gunung.JPG" alt="">
+      </div>
+
+      <div class="explore-inner">
+        <div class="explore-header">
+          <div class="section-meta">
+            <span class="section-index">02</span>
+            <span class="section-label" data-i18n="explore.label">Index</span>
+          </div>
+          <h2 data-i18n="explore.title">Select a section.</h2>
+        </div>
+
+        <div class="choice-grid">
+          <div class="choice-item">
+            <button class="choice-btn" type="button" data-view="gallery">
+              <span class="choice-num">01</span>
+              <span class="choice-title" data-i18n="explore.gallery">Gallery</span>
+              <span class="choice-arrow" aria-hidden="true">&larr;</span>
+            </button>
+          </div>
+
+          <div class="choice-item">
+            <button class="choice-btn" type="button" data-view="achievement">
+              <span class="choice-num">02</span>
+              <span class="choice-title" data-i18n="explore.achievement">Achievement</span>
+              <span class="choice-arrow" aria-hidden="true">&uarr;</span>
+            </button>
+          </div>
+
+          <div class="choice-item">
+            <button class="choice-btn" type="button" data-view="about">
+              <span class="choice-num">03</span>
+              <span class="choice-title" data-i18n="explore.about">About Me</span>
+              <span class="choice-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </div><!-- penutup .choice-grid -->
+
+        <!-- Garis panjang + quote Mikhail Tal -->
+        <figure class="explore-quote">
+          <div class="explore-quote-line" aria-hidden="true"></div>
+          <blockquote data-i18n="explore.quote">
+            “I like the moment when I break a man's ego.”
+          </blockquote>
+          <figcaption>&mdash; Bobby Fischer</figcaption>
+        </figure>
+
+        <footer class="explore-footer">
+          <p>&copy; 2026 MFAM</p>
+          <button class="back-to-top" type="button" data-target="0">
+            <span data-i18n="explore.backTop">Back to top</span> &uarr;
+          </button>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Selubung gelap halus saat panel samping / tengah terbuka -->
+  <div class="stage-veil" aria-hidden="true"></div>
+
+<!-- Sub-halaman: Gallery (slide dari KIRI) -->
+  <section id="view-gallery" class="view-overlay view-scrollable" data-direction="left" aria-label="Gallery" aria-hidden="true">
+    <!-- Background foto (style sama dengan Page 1, 2 & About Me) -->
+    <div class="gallery-media" aria-hidden="true">
+      <img src="image/Kereta.jpg" alt="">
+    </div>
+
+    <div class="gallery-scroll">
+      <div class="view-topbar">
+        <span class="view-code">01 / <span data-i18n="explore.gallery">Gallery</span></span>
+        <button class="view-back" type="button"><span data-i18n="view.back">Back</span> &rarr;</button>
+      </div>
+
+      <div class="view-scroll-body">
+        <div class="view-section-header">
+          <h2 data-i18n="explore.gallery">Gallery</h2>
+          <span class="view-count" id="gallery-count" aria-live="polite">00 Frames</span>
+        </div>
+
+        <div class="gallery-layout">
+          <aside class="gallery-filters" id="gallery-filters" aria-label="Filter by month"></aside>
+          <div class="gallery-grid" id="gallery-grid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sub-halaman: Achievement (ATAS–BAWAH) -->
+  <section id="view-achievement" class="view-overlay" data-direction="vertical" aria-label="Achievement" aria-hidden="true">
+    <div class="view-topbar">
+      <button class="view-back" type="button">&darr; <span data-i18n="view.back">Back</span></button>
+      <span class="view-code">02 / <span data-i18n="explore.achievement">Achievement</span></span>
+    </div>
+    <div class="view-body">
+      <h2 data-i18n="explore.achievement">Achievement</h2>
+      <p class="view-note" data-i18n="achievement.note">This space is ready for what you want to showcase.</p>
+    </div>
+  </section>
+
+<!-- Sub-halaman: About Me (slide dari KANAN) -->
+ <!-- Sub-halaman: About Me + CV (slide dari KANAN) -->
+  <section id="view-about" class="view-overlay" data-direction="right" aria-label="About Me" aria-hidden="true">
+    <!-- Background foto (style sama dengan Page 1 & 2) -->
+    <div class="about-media" aria-hidden="true">
+      <img src="image/about-bg.jpg" alt="">
+    </div>
+
+    <div class="about-scroll">
+      <div class="view-topbar">
+        <button class="view-back" type="button">&larr; <span data-i18n="view.back">Back</span></button>
+        <span class="view-code">03 / <span data-i18n="explore.about">About Me</span></span>
+      </div>
+
+      <div class="view-body">
+        <!-- Bagian Atas: Biografi & Foto Portrait 3:4 -->
+        <div class="about-grid">
+          <div class="about-bio-col">
+            <p class="about-eyebrow" data-i18n="about.eyebrow">Profile</p>
+            <h2 class="about-name">Muhammad Fathi<br>Adhya Massaid</h2>
+
+            <div class="about-bio">
+              <p data-i18n="about.bio1">
+                Muhammad Fathi Adhya Massaid was born in Garut, West Java, on December 5, 2003, and currently resides in South Tangerang, Banten. A graduate of SMAN CMBBS, he is now pursuing a bachelor's degree in English Literature at Universitas Pamulang.
+              </p>
+              <p data-i18n="about.bio2">
+                Alongside his studies, he founded 3AM, an independent made-to-order beverage and dessert label built around a minimalist identity. The same preference for simplicity carries over into the understated web projects he develops.
+              </p>
+              <p data-i18n="about.bio3">
+                He also devotes time to studying chess, drawn to the discipline, precision, and analytical depth behind the game.
+              </p>
+            </div>
+
+            <!-- Navigasi Lompat Cepat ke Bagian CV -->
+            <nav class="cv-index" aria-label="CV sections">
+              <a href="#cv-education" data-i18n="cv.navEdu">Education</a>
+              <a href="#cv-experience" data-i18n="cv.navExp">Experience</a>
+              <a href="#cv-projects" data-i18n="cv.navProj">Projects</a>
+              <a href="#cv-programs" data-i18n="cv.navProg">Programs</a>
+              <a href="#cv-skills" data-i18n="cv.navSkills">Skills</a>
+              <a href="#cv-achievements" data-i18n="cv.navAch">Achievements</a>
+            </nav>
+          </div>
+
+          <div class="about-photo-col">
+            <figure class="about-photo-card">
+              <div class="about-photo-frame">
+                <img src="image/Bio.jpg" alt="Muhammad Fathi Adhya Massaid" loading="lazy">
+              </div>
+              <figcaption class="about-photo-caption" data-i18n="about.caption">South Tangerang, 2026</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Bagian Bawah: Portofolio / CV Lengkap -->
+        <div class="about-cv">
+         <!-- 01 / Education -->
+          <section id="cv-education" class="cv-block">
+            <div class="cv-label-col">
+              <span class="cv-num">01</span>
+              <h3 class="cv-heading" data-i18n="cv.eduHeading">Education</h3>
+            </div>
+            <div class="cv-list">
+              <article class="cv-item">
+                <div class="cv-item-head">
+                  <h4 class="cv-item-title" data-i18n="cv.edu1Role">Bachelor of English Literature (S1)</h4>
+                  <span class="cv-item-period" data-i18n="cv.edu1Period">2024 - Present</span>
+                </div>
+                <p class="cv-item-org">Universitas Pamulang · South Tangerang, Banten</p>
+                <p class="cv-item-desc" data-i18n="cv.edu1Desc">Faculty of Letters · Current GPA: 3.75 · Double Degree</p>
+              </article>
+
+              <article class="cv-item">
+                <div class="cv-item-head">
+                  <h4 class="cv-item-title" data-i18n="cv.edu2Role">Bachelor of Islamic Economics (S1)</h4>
+                  <span class="cv-item-period" data-i18n="cv.edu2Period">2023 - Present</span>
+                </div>
+                <p class="cv-item-org">Universitas Terbuka · South Tangerang, Banten</p>
+                <p class="cv-item-desc" data-i18n="cv.edu2Desc">Distance Learning (UPBJJ Jakarta) · Double Degree</p>
+              </article>
+
+              <article class="cv-item">
+                <div class="cv-item-head">
+                  <h4 class="cv-item-title" data-i18n="cv.edu3Role">Science Program (MIPA)</h4>
+                  <span class="cv-item-period">2018 - 2021</span>
+                </div>
+                <p class="cv-item-org">SMAN CMBBS · Pandeglang, Banten</p>
+                <p class="cv-item-desc" data-i18n="cv.edu3Desc">Senior High School</p>
+              </article>
+
+              <article class="cv-item">
+                <div class="cv-item-head">
+                  <h4 class="cv-item-title" data-i18n="cv.edu4Role">Junior High School</h4>
+                  <span class="cv-item-period">2015 - 2018</span>
+                </div>
+                <p class="cv-item-org">SMPIT Darul Qur'an Mulia · Gunung Sindur, Bogor</p>
+                <p class="cv-item-desc" data-i18n="cv.edu4Desc">Integrated Islamic Junior High School</p>
+              </article>
+
+              <article class="cv-item">
+                <div class="cv-item-head">
+                  <h4 class="cv-item-title" data-i18n="cv.edu5Role">Elementary School (Grades 5 - 6)</h4>
+                  <span class="cv-item-period">2013 - 2015</span>
+                </div>
+                <p class="cv-item-org">SDIT Insan Cemerlang · Ciater, Serpong, South Tangerang</p>
+                <p class="cv-item-desc" data-i18n="cv.edu5Desc">Integrated Islamic Elementary School</p>
+              </article>
+
+              <article class="cv-item">
+                <div class="cv-item-head">
+                  <h4 class="cv-item-title" data-i18n="cv.edu6Role">Elementary School (Grades 1 - 4)</h4>
+                  <span class="cv-item-period">2009 - 2013</span>
+                </div>
+                <p class="cv-item-org">SDIT Permata Gemilang · Rawamekar Jaya, Serpong, South Tangerang</p>
+                <p class="cv-item-desc" data-i18n="cv.edu6Desc">Integrated Islamic Elementary School (now SD Abu Hurairah Islamic School)</p>
+              </article>
+            </div>
+          </section>
+
+        <!-- 02 / Experience & Organizations -->
+          <section id="cv-experience" class="cv-block">
+            <div class="cv-label-col">
+              <span class="cv-num">02</span>
+              <h3 class="cv-heading" data-i18n="cv.expHeading">Experience</h3>
+            </div>
+            <div class="cv-list">
+              <article class="cv-item">
+                <div class="cv-item-head">
+                  <h4 class="cv-item-title" data-i18n="cv.exp1Role">Founder &amp; Managing Owner</h4>
+                  <span class="cv-item-period" data-i18n="cv.exp1Period">Ongoing</span>
+                </div>
+                <p class="cv-item-org">3AM · South Tangerang</p>
+                <p class="cv-item-desc" data-i18n="cv.exp1Desc">
+                  Founded and manage an independent made-to-order mango beverage and dessert label, overseeing product development, minimalist brand identity, production, and operational logistics.
+                </p>
+              </article>
+
+              <article class="cv-item">
+                <div class="cv-item-head">
+                  <h4 class="cv-item-title" data-i18n="cv.exp2Role">Zakat Ambassador</h4>
+                  <span class="cv-item-period" data-i18n="cv.exp2Period">2025 - 2026</span>
+                </div>
+                <p class="cv-item-org">UPZ LKK Universitas Pamulang</p>
+                <p class="cv-item-desc" data-i18n="cv.exp2Desc">
+                  Scholarship recipient and ambassador under Unit Pengumpul Zakat (UPZ) Lembaga Kajian Keagamaan Universitas Pamulang, supporting education, socialization, fundraising, distribution, and community empowerment programs.
+                </p>
+              </article>
+
+              <article class="cv-item">
+                <div class="cv-item-head">
+                  <h4 class="cv-item-title" data-i18n="cv.exp3Role">Committee Member</h4>
+                  <span class="cv-item-period" data-i18n="cv.exp3Period">3 Dec 2026</span>
+                </div>
+                <p class="cv-item-org" data-i18n="cv.exp3Org">Kajian Pelatihan Pemuliaan Jenazah · UPZ &amp; LKK Universitas Pamulang</p>
+                <p class="cv-item-desc" data-i18n="cv.exp3Desc">
+                  Served as a committee member for the funeral rites training session themed "Bekal Mengantar Kepulangan: Tata Cara Memandikan, Mengkafani, Menyalatkan, dan Menguburkan Jenazah."
+                </p>
+              </article>
+
+              <article class="cv-item">
+                <div class="cv-item-head">
+                  <h4 class="cv-item-title" data-i18n="cv.exp4Role">Committee Member</h4>
+                  <span class="cv-item-period">19 Nov 2026</span>
+                </div>
+                <p class="cv-item-org" data-i18n="cv.exp4Org">Seminar Keagamaan · LKK Universitas Pamulang</p>
+                <p class="cv-item-desc" data-i18n="cv.exp4Desc">
+                  Served as a committee member for the religious seminar themed "Hak Asasi Manusia dalam Bingkai Iman: Merajut Keberagaman, Merawat Kemanusiaan."
+                </p>
+              </article>
+
+              <article class="cv-item">
+                <div class="cv-item-head">
+                  <h4 class="cv-item-title" data-i18n="cv.exp5Role">Organizing Committee Member</h4>
+                  <span class="cv-item-period">10 Sep 2026</span>
+                </div>
+                <p class="cv-item-org" data-i18n="cv.exp5Org">PHBI Masjid Darul Ulum · LKK Universitas Pamulang</p>
+                <p class="cv-item-desc" data-i18n="cv.exp5Desc">
+                  Served on the organizing committee for the Islamic holiday commemoration (PHBI) organized by LKK Universitas Pamulang, themed "Aktualisasi Akhlak Nabi Muhammad SAW: Mengintegrasikan Religiositas dan Humanisme Menuju Peradaban Unggul."
+                </p>
+              </article>
+
+              <article class="cv-item">
+                <div class="cv-item-head">
+                  <h4 class="cv-item-title" data-i18n="cv.exp6Role">Committee Member</h4>
+                  <span class="cv-item-period" data-i18n="cv.exp6Period">21 May 2026</span>
+                </div>
+                <p class="cv-item-org" data-i18n="cv.exp6Org">Seminar Nasional Keagamaan · LKK Universitas Pamulang</p>
+                <p class="cv-item-desc" data-i18n="cv.exp6Desc">
+                  Served as a committee member for the national religious seminar themed "Harmonisasi Lintas Iman: Reorientasi Nilai-Nilai Religiusitas untuk Menjawab Tantangan Peradaban Modern."
+                </p>
+              </article>
+
+              <article class="cv-item">
+                <div class="cv-item-head">
+                  <h4 class="cv-item-title" data-i18n="cv.exp7Role">Committee Member</h4>
+                  <span class="cv-item-period">20 Nov 2025</span>
+                </div>
+                <p class="cv-item-org" data-i18n="cv.exp7Org">The 2nd International Conference on Religion · LKK Universitas Pamulang</p>
+                <p class="cv-item-desc" data-i18n="cv.exp7Desc">
+                  Contributed as a committee member for the conference organized by the Institute for Religious Studies, Pamulang University, themed "Moderate Religion for Sustainable Peace and Shared Humanity."
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <!-- 03 / Selected Projects & Academic Works -->
+          <section id="cv-projects" class="cv-block">
+            <div class="cv-label-col">
+              <span class="cv-num">03</span>
+              <h3 class="cv-heading" data-i18n="cv.projHeading">Projects &amp; Works</h3>
+            </div>
+            <div class="cv-list">
+              <article class="cv-item">
+                <div class="cv-item-head">
+                  <h4 class="cv-item-title" data-i18n="cv.proj1Title">MFAM Personal Portfolio</h4>
+                  <span class="cv-item-period">2026</span>
+                </div>
+                <p class="cv-item-org" data-i18n="cv.proj1Org">Web Development · HTML, CSS, JavaScript</p>
+                <p class="cv-item-desc" data-i18n="cv.proj1Desc">
+                  Designed and built a minimalist dark-editorial portfolio website from scratch featuring parallax transitions, bilingual EN/ID support, real-time clock and location detection, and a monthly photo gallery with lightbox, deployed via GitHub Pages.
+                </p>
+              </article>
+
+              <article class="cv-item">
+                <div class="cv-item-head">
+                  <h4 class="cv-item-title" data-i18n="cv.proj2Title">Client Portfolio Website</h4>
+                  <span class="cv-item-period">2026</span>
+                </div>
+                <p class="cv-item-org" data-i18n="cv.proj2Org">Social Media &amp; Property Marketing · HTML, CSS, JavaScript</p>
+                <p class="cv-item-desc" data-i18n="cv.proj2Desc">
+                  Built a monochrome portfolio website from scratch for a social media and creative property marketing specialist, featuring case study modals, 9:16 video reel previews, and WhatsApp inquiry integration.
+                </p>
+              </article>
+
+              <article class="cv-item">
+                <div class="cv-item-head">
+                  <h4 class="cv-item-title" data-i18n="cv.proj3Title">Pragmatics Research Proposal</h4>
+                  <span class="cv-item-period">2026</span>
+                </div>
+                <p class="cv-item-org" data-i18n="cv.proj3Org">Academic Research · Linguistics</p>
+                <p class="cv-item-desc" data-i18n="cv.proj3Desc">
+                  Authored a research proposal examining conversational implicature and pragmatic strategies in contemporary hip-hop lyrics, formatted in APA 7th edition.
+                </p>
+              </article>
+
+              <article class="cv-item">
+                <div class="cv-item-head">
+                  <h4 class="cv-item-title" data-i18n="cv.proj4Title">Critical Film Review: I Swear (2025)</h4>
+                  <span class="cv-item-period">2026</span>
+                </div>
+                <p class="cv-item-org" data-i18n="cv.proj4Org">Literary Appreciation (07SIGP001) · Class Showcase</p>
+                <p class="cv-item-desc" data-i18n="cv.proj4Desc">
+                  Wrote a critical review analyzing pragmatic and semiotic dissonance and the social model of disability for publication in the class showcase.
+                </p>
+              </article>
+
+              <article class="cv-item">
+                <div class="cv-item-head">
+                  <h4 class="cv-item-title" data-i18n="cv.proj5Title">3AM International Expansion Proposal</h4>
+                  <span class="cv-item-period">2026</span>
+                </div>
+                <p class="cv-item-org" data-i18n="cv.proj5Org">Business Strategy &amp; Logistics</p>
+                <p class="cv-item-desc" data-i18n="cv.proj5Desc">
+                  Drafted a market expansion and export logistics proposal targeting Japan and South Korea for 3AM mango beverages.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <!-- 04 / Programs & Seminars -->
+          <section id="cv-programs" class="cv-block">
+            <div class="cv-label-col">
+              <span class="cv-num">04</span>
+              <h3 class="cv-heading" data-i18n="cv.progHeading">Programs &amp; Seminars</h3>
+            </div>
+            <div class="cv-list">
+              <article class="cv-item">
+                <div class="cv-item-head">
+                  <h4 class="cv-item-title" data-i18n="cv.prog1Role">PUP &amp; UnPam International Community Outreach and Academic Exchange</h4>
+                  <span class="cv-item-period">Nov 2026</span>
+                </div>
+                <p class="cv-item-org" data-i18n="cv.prog1Org">Polytechnic University of the Philippines &amp; Universitas Pamulang</p>
+                <p class="cv-item-desc" data-i18n="cv.prog1Desc">
+                  Participated in a joint international academic exchange and community outreach seminar organized by PUP College of Arts and Letters and Universitas Pamulang Fakultas Sastra.
+                </p>
+              </article>
+
+              <article class="cv-item">
+                <div class="cv-item-head">
+                  <h4 class="cv-item-title" data-i18n="cv.prog2Role">ISharing 01: Digital Financial Literacy</h4>
+                  <span class="cv-item-period">2022</span>
+                </div>
+                <p class="cv-item-org" data-i18n="cv.prog2Org">Webinar · Certificate of Participation</p>
+                <p class="cv-item-desc" data-i18n="cv.prog2Desc">
+                  Completed an introductory webinar session focused on digital financial literacy.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <!-- 05 / Skills & Languages -->
+          <section id="cv-skills" class="cv-block">
+            <div class="cv-label-col">
+              <span class="cv-num">05</span>
+              <h3 class="cv-heading" data-i18n="cv.skillsHeading">Skills &amp; Languages</h3>
+            </div>
+            <div class="cv-skills-grid">
+              <div class="cv-skill-group">
+                <h4 class="cv-skill-label" data-i18n="cv.skill1Label">Writing &amp; Research</h4>
+                <p class="cv-skill-val" data-i18n="cv.skill1Val">
+                  Academic Writing · Literary &amp; Pragmatic Analysis · English-Indonesian Translation · APA 7th Edition · Film Criticism
+                </p>
+              </div>
+              <div class="cv-skill-group">
+                <h4 class="cv-skill-label" data-i18n="cv.skill2Label">Web &amp; Visual</h4>
+                <p class="cv-skill-val" data-i18n="cv.skill2Val">
+                  HTML · CSS · JavaScript · GitHub Pages · Editorial Curation · Photography
+                </p>
+              </div>
+              <div class="cv-skill-group">
+                <h4 class="cv-skill-label" data-i18n="cv.skill3Label">Business &amp; Operations</h4>
+                <p class="cv-skill-val" data-i18n="cv.skill3Val">
+                  Brand Identity · Product Development · Small Business Operations · Logistics Planning
+                </p>
+              </div>
+              <div class="cv-skill-group">
+                <h4 class="cv-skill-label" data-i18n="cv.skill4Label">Languages</h4>
+                <p class="cv-skill-val" data-i18n="cv.skill4Val">
+                  Indonesian (Native) · English (Proficient) · Uzbek (Learning)
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 06 / Achievements -->
+          <section id="cv-achievements" class="cv-block">
+            <div class="cv-label-col">
+              <span class="cv-num">06</span>
+              <h3 class="cv-heading" data-i18n="cv.achHeading">Achievements</h3>
+            </div>
+            <div class="cv-list">
+              <article class="cv-item">
+                <div class="cv-item-head">
+                  <h4 class="cv-item-title" data-i18n="cv.ach1Title">2nd Place · Men's Team Rapid Chess</h4>
+                  <span class="cv-item-period" data-i18n="cv.ach1Period">29 Aug - 5 Sep 2026</span>
+                </div>
+                <p class="cv-item-org" data-i18n="cv.ach1Org">POMPROV VIII Banten · Cilegon</p>
+                <p class="cv-item-desc" data-i18n="cv.ach1Desc">
+                  Awarded 2nd place in the Men's Team Rapid Chess category at Pekan Olahraga Mahasiswa Provinsi (POMPROV) VIII Banten in Cilegon.
+                </p>
+              </article>
+            </div>
+          </section>
+        </div> <!-- penutup .about-cv -->
+      </div> <!-- penutup .view-body -->
+    </div> <!-- penutup .about-scroll -->
+  </section> <!-- penutup #view-about -->
+
+<!-- Sub-halaman Menu: Activity (sementara kosong) -->
+  <section id="view-activity" class="view-overlay" data-direction="vertical" aria-label="Activity" aria-hidden="true">
+    <div class="view-topbar">
+      <button class="view-back" type="button">&darr; <span data-i18n="view.back">Back</span></button>
+      <div class="view-top-right">
+        <span class="view-code">02 / <span data-i18n="nav.activity">Activity</span></span>
+        <button class="view-menu-btn" type="button" data-open-menu data-i18n="nav.menu" aria-label="Open navigation">Menu</button>
+      </div>
+    </div>
+    <div class="view-body">
+      <h2 data-i18n="nav.activity">Activity</h2>
+      <p class="view-note">Stay tuned.</p>
+    </div>
+  </section>
+
+  <!-- Sub-halaman Menu: 3AM -->
+  <section id="view-3am" class="view-overlay" data-direction="vertical" aria-label="3AM" aria-hidden="true">
+    <div class="view-topbar">
+      <button class="view-back" type="button">&darr; <span data-i18n="view.back">Back</span></button>
+      <div class="view-top-right">
+        <span class="view-code">03 / 3AM</span>
+        <button class="view-menu-btn" type="button" data-open-menu data-i18n="nav.menu" aria-label="Open navigation">Menu</button>
+      </div>
+    </div>
+    <div class="view-body">
+      <h2>3AM</h2>
+      <p class="view-note">Stay tuned.</p>
+    </div>
+  </section>
+
+  <!-- Sub-halaman Menu: Resume -->
+  <section id="view-resume" class="view-overlay view-scrollable" data-direction="vertical" aria-label="Resume" aria-hidden="true">
+    <div class="view-topbar">
+      <button class="view-back" type="button">&darr; <span data-i18n="view.back">Back</span></button>
+      <span class="view-code">04 / <span data-i18n="nav.resume">Resume</span></span>
+    </div>
+
+    <div class="view-scroll-body">
+      <div class="view-section-header">
+        <h2 data-i18n="nav.resume">Resume</h2>
+        <!-- Taruh file PDF CV kamu di folder resume/MFAM-CV.pdf (atau ubah jalur href ini) -->
+        <a href="resume/MFAM-CV.pdf" download class="action-pill">
+          <span data-i18n="resume.download">Download PDF</span> &darr;
+        </a>
+      </div>
+
+      <div class="resume-grid">
+        <div class="resume-block">
+          <span class="spec-label" data-i18n="resume.eduLabel">Education</span>
+          <h3 data-i18n="resume.eduTitle">English Literature &amp; Linguistics</h3>
+          <p data-i18n="resume.eduSub">Universitas Pamulang (UnPam Viktor)</p>
+        </div>
+
+        <div class="resume-block">
+          <span class="spec-label" data-i18n="resume.expLabel">Experience &amp; Exchange</span>
+          <div class="resume-row">
+            <h3 data-i18n="resume.exp1Title">Founder — 3AM</h3>
+            <p data-i18n="resume.exp1Sub">Product development, monochrome branding, and made-to-order operations.</p>
+          </div>
+          <div class="resume-row">
+            <h3 data-i18n="resume.exp2Title">International Academic Exchange</h3>
+            <p data-i18n="resume.exp2Sub">Community outreach &amp; seminar participant, Universitas Pamulang &times; Polytechnic University of the Philippines.</p>
+          </div>
+        </div>
+
+        <div class="resume-block">
+          <span class="spec-label" data-i18n="resume.focusLabel">Focus Areas</span>
+          <ul class="clean-list">
+            <li data-i18n="resume.focus1">Translation (English &harr; Indonesian)</li>
+            <li data-i18n="resume.focus2">Pragmatics, Discourse &amp; Literary Analysis</li>
+            <li data-i18n="resume.focus3">Web Fundamentals (HTML, CSS, JavaScript)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sub-halaman Menu: Now -->
+  <section id="view-now" class="view-overlay view-scrollable" data-direction="vertical" aria-label="Now" aria-hidden="true">
+    <div class="view-topbar">
+      <button class="view-back" type="button">&darr; <span data-i18n="view.back">Back</span></button>
+      <span class="view-code">05 / <span data-i18n="nav.now">Now</span></span>
+    </div>
+
+    <div class="view-scroll-body">
+      <div class="view-section-header">
+        <h2 data-i18n="nav.now">Now</h2>
+        <span class="view-count" data-i18n="now.updated">Late 2026</span>
+      </div>
+
+      <p class="view-intro" data-i18n="now.intro">
+        What I am currently learning, building, and spending time on.
+      </p>
+
+      <div class="spec-grid">
+        <div class="spec-card">
+          <span class="spec-label" data-i18n="now.item1Label">Language</span>
+          <p class="spec-value" data-i18n="now.item1Text">Studying the Uzbek Latin alphabet and practicing pronunciation of o&#8216;, g&#8216;, x, and q.</p>
+        </div>
+        <div class="spec-card">
+          <span class="spec-label" data-i18n="now.item2Label">Web Build</span>
+          <p class="spec-value" data-i18n="now.item2Text">Developing this portfolio from scratch using HTML, CSS, and JavaScript for GitHub Pages.</p>
+        </div>
+        <div class="spec-card">
+          <span class="spec-label" data-i18n="now.item3Label">Off-Hours</span>
+          <p class="spec-value" data-i18n="now.item3Text">Playing chess online on Chess.com (fathiteladan) and following competitive chess discourse.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox layar penuh saat foto di Gallery diklik -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+    <div class="lightbox-topbar">
+      <span class="lightbox-counter">01 / 06</span>
+      <button class="lightbox-close" type="button" aria-label="Close photo viewer">
+        <span data-i18n="lightbox.close">Close</span> &times;
+      </button>
+    </div>
+
+    <div class="lightbox-stage">
+      <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous photo">&larr;</button>
+      <figure class="lightbox-figure">
+        <img class="lightbox-img" src="" alt="">
+        <figcaption class="lightbox-caption"></figcaption>
+      </figure>
+      <button class="lightbox-nav lightbox-next" type="button" aria-label="Next photo">&rarr;</button>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
