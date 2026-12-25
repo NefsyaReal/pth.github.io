@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MFAM — Muhammad Fathi Adhya Massaid</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="Image/Heading.JPG" fetchpriority="high">
 </head>
 <body>
 
@@ -104,7 +105,7 @@
     <section id="hero" class="layer layer-hero centered-half">
       <div class="hero-media">
         <!-- Ganti hero.jpg dengan nama persis foto utama di folder image/ -->
-        <img src="Image/Heading.JPG" alt="MFAM hero visual">
+        <img src="Image/Heading.JPG" alt="MFAM hero visual" fetchpriority="high" decoding="sync">
       </div>
       <div class="hero-veil" aria-hidden="true"></div>
 
@@ -169,7 +170,7 @@
     <section id="explore" class="layer layer-explore" aria-label="Sections">
       <div class="explore-media" aria-hidden="true">
         <!-- Ganti explore-bg.jpg dengan nama persis file fotomu di folder image/ -->
-        <img src="Image/Gunung.JPG" alt="">
+        <img data-src="Image/Gunung.JPG" data-defer="idle" alt="" decoding="async">
       </div>
 
       <div class="explore-inner">
@@ -234,7 +235,7 @@
   <section id="view-gallery" class="view-overlay view-scrollable" data-direction="left" aria-label="Gallery" aria-hidden="true">
     <!-- Background foto (style sama dengan Page 1, 2 & About Me) -->
     <div class="gallery-media" aria-hidden="true">
-      <img src="Image/Kereta.jpg" alt="">
+      <img data-src="Image/Kereta.jpg" alt="" decoding="async">
     </div>
 
     <div class="gallery-scroll">
@@ -274,7 +275,7 @@
   <section id="view-about" class="view-overlay" data-direction="right" aria-label="About Me" aria-hidden="true">
     <!-- Background foto (style sama dengan Page 1 & 2) -->
     <div class="about-media" aria-hidden="true">
-      <img src="Image/BGAM.jpg" alt="">
+      <img data-src="Image/BGAM.jpg" alt="" decoding="async">
     </div>
 
     <div class="about-scroll">
@@ -316,7 +317,7 @@
           <div class="about-photo-col">
             <figure class="about-photo-card">
               <div class="about-photo-frame">
-                <img src="Image/Bio.jpg" alt="Muhammad Fathi Adhya Massaid" loading="lazy">
+                <img data-src="Image/Bio.jpg" alt="Muhammad Fathi Adhya Massaid" decoding="async">
               </div>
               <figcaption class="about-photo-caption" data-i18n="about.caption">South Tangerang, 2026</figcaption>
             </figure>
