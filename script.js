@@ -901,3 +901,30 @@ document.addEventListener('DOMContentLoaded', () => {
   requestAnimationFrame(() => body.classList.add('is-ready'));
   animateLoop();
 });
+
+// Fungsi pemuat gambar untuk panel tertentu
+function hydrateImages(container) {
+  if (!container) return;
+  container.querySelectorAll('img[data-src]').forEach((img) => {
+    img.src = img.dataset.src;
+    img.removeAttribute('data-src');
+  });
+}
+
+// 1. Muat background Page 2 (Gunung) setelah Hero selesai & browser santai
+window.addEventListener('load', () => {
+  const loadIdle = () => hydrateImages(document.querySelector('#explore'));
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(loadIdle, { timeout: 1500 });
+  } else {
+    setTimeout(loadIdle, 600);
+  }
+});
+
+// 2. Muat aset Gallery / About Me tepat saat user menekan tombolnya
+document.querySelectorAll('[data-view]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const targetView = document.getElementById(`view-${btn.dataset.view}`);
+    hydrateImages(targetView);
+  });
+});
